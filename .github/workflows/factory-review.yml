@@ -61,6 +61,7 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.CLAUDE_API_KEY || secrets.DEEPSEEK_API_KEY }}
           github_token: ${{ github.token }}
+          allowed_bots: github-actions
           prompt: |
             Follow .claude/agents/spec-reviewer.md exactly. Factory mode: light (you are the only review stage).
             Repository: ${{ github.repository }}. PR number: ${{ env.PR }}.
