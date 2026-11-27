@@ -14,3 +14,4 @@ Times in UTC+7 (Vietnam).
 - Dry-run build of #1 before the secret existed: change found, DeepSeek endpoint and models set, stopped at the test writer for lack of a key and flagged the issue as designed. Issue reset to `ready`. Cost: $0.
 - Specs for #5 (PR #15) and #6 (#16) merged too: all 8 backlog issues are `ready`.
 - Waiting for `DEEPSEEK_API_KEY` (SETUP.md); a background watcher on the desktop starts the build as soon as it appears. Build order: #1 (smoke test) → #2 → #7 → #8 → #3 → #4 → #5 → #6.
+- Watcher stopped after 3 hours: `DEEPSEEK_API_KEY` was never added, so no DeepSeek build has run yet. Next step: owner adds the secret (SETUP.md), then build #1 is dispatched.
