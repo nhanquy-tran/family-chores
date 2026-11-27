@@ -12,4 +12,5 @@ Times in UTC+7 (Vietnam).
 - Backlog issues #1–#8 created (chore validation, pocket money, kid profiles, chores table, completions and approval, kid balance, streaks, weekly summary).
 - Specs written on the desktop and merged through the spec gate: #1 (PR #9), #2 (#10), #7 (#11), #3 (#12), #8 (#13), #4 (#14). Spec eval caught a wrong `Touches` line twice (a capability not yet on main); fixed before merge.
 - Dry-run build of #1 before the secret existed: change found, DeepSeek endpoint and models set, stopped at the test writer for lack of a key and flagged the issue as designed. Issue reset to `ready`. Cost: $0.
-- Waiting for `DEEPSEEK_API_KEY` (SETUP.md). Build order once it exists: #1 (smoke test) → #2 → #7 → #8 → #3 → #4.
+- Specs for #5 (PR #15) and #6 (#16) merged too: all 8 backlog issues are `ready`.
+- Waiting for `DEEPSEEK_API_KEY` (SETUP.md); a background watcher on the desktop starts the build as soon as it appears. Build order: #1 (smoke test) → #2 → #7 → #8 → #3 → #4 → #5 → #6.
