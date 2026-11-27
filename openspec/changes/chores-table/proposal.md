@@ -1,5 +1,5 @@
 Depends on: #1, #3
-Touches: chores, kid-profiles, supabase/migrations
+Touches: chores, supabase/migrations
 
 # Chores table
 
