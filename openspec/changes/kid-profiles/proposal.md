@@ -1,5 +1,5 @@
 Depends on: none
-Touches: kid-profiles, database-schema, supabase/migrations
+Touches: kid-profiles, supabase/migrations
 
 # Kid profiles
 
