@@ -19,3 +19,5 @@ Times in UTC+7 (Vietnam).
 - Review did not run at first: claude-code-action rejects runs dispatched by `github-actions` (fixed with `allowed_bots`). Then the Claude reviewer failed at once with 0 tokens (bad key or no credit); added `FACTORY_REVIEW_PROVIDER` and set it to `deepseek` (D17). The DeepSeek review found nothing (0/0/0), $0.07. The verdict script failed closed (status `error`) while there was no review, as intended.
 - Gate (Claude): merged PR #17. DeepSeek spend so far ≈ $0.24.
 - Progress page: FG dashboard with `?repo=nhanquy-tran/family-chores` (D18).
+- Owner fixed the Claude key; `FACTORY_REVIEW_PROVIDER` deleted, so the reviewer is Claude Sonnet again (D17 reversed). First Claude review will be on build #2's PR.
+- Found while re-testing: when the review step failed, the verdict step mirrored the previous verdict comment onto the PR. Fixed: the verdict is `error` unless the review step succeeded.
