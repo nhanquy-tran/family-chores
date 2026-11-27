@@ -8,3 +8,8 @@ Times in UTC+7 (Vietnam).
 - Created the repo skeleton: Next.js app (`apps/web`), shared package, Supabase baseline migration (families, parents, sign-up trigger, RLS) with PGlite tests. `npm run check:ci` and `npm run build` green locally.
 - Copied and trimmed the FG factory: build, review, router, spec-approved, CI workflows; scripts and their tests; agent prompts (test-writer, developer, debugger, spec-reviewer, spec-writer).
 - New: DeepSeek provider switch in the build, token-based cost (`token-cost.mjs`), workflow-enforced protected paths (`protected-paths.mjs`), build dispatches CI and review (no PAT needed).
+- Repo created private (`nhanquy-tran/family-chores`, D13); Actions allowed to open PRs (D16); factory labels created. CI green on the first push.
+- Backlog issues #1–#8 created (chore validation, pocket money, kid profiles, chores table, completions and approval, kid balance, streaks, weekly summary).
+- Specs written on the desktop and merged through the spec gate: #1 (PR #9), #2 (#10), #7 (#11), #3 (#12), #8 (#13), #4 (#14). Spec eval caught a wrong `Touches` line twice (a capability not yet on main); fixed before merge.
+- Dry-run build of #1 before the secret existed: change found, DeepSeek endpoint and models set, stopped at the test writer for lack of a key and flagged the issue as designed. Issue reset to `ready`. Cost: $0.
+- Waiting for `DEEPSEEK_API_KEY` (SETUP.md). Build order once it exists: #1 (smoke test) → #2 → #7 → #8 → #3 → #4.
