@@ -16,11 +16,13 @@ if [ -n "$JSON" ] && VERDICT=$(jq -er '.verdict' <<< "$JSON" 2>/dev/null); then
 elif grep -qiE 'verdict:[* ]*changes needed' <<< "$BODY"; then VERDICT="changes-needed"
 elif grep -qiE 'verdict:[* ]*looks good' <<< "$BODY"; then VERDICT="looks-good"
 else VERDICT="unknown"; fi
+# A review that did not run must not reuse an older verdict comment on the new commit.
+if [ -n "${REVIEW_OUTCOME+x}" ] && [ "$REVIEW_OUTCOME" != "success" ]; then VERDICT="unknown"; fi
 
 case "$VERDICT" in
   looks-good) STATE=success; DESC="AI review: looks good" ;;
   changes-needed) STATE=failure; DESC="AI review: changes needed${COUNTS:+ ($COUNTS)}" ;;
-  *) STATE=error; DESC="AI review: no verdict found" ;;
+  *) STATE=error; DESC="AI review: no verdict found (review ${REVIEW_OUTCOME:-did not run})" ;;
 esac
 
 SHA="${HEAD_SHA:-$(gh pr view "$PR" --repo "$REPO" --json headRefOid -q .headRefOid)}"

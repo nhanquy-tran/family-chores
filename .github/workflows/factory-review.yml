@@ -75,6 +75,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REVIEW_OUTCOME: ${{ steps.review.outcome }}
         run: bash .github/scripts/review-verdict.sh "$PR"
       - name: Metrics (reviewer)
         if: always()
