@@ -21,6 +21,7 @@ Filled in after each build. Cost is `cost_usd` from the `factory-metrics` commen
 | #7 streaks (PR #19) | S | deepseek-v4-pro | yes | yes | no | 0/0/0 (Claude Sonnet) | 0 | $0.12 (TW 19 turns, dev 27) | $0.06 | 3 | Date maths in UTC, strict validation |
 | #8 weekly summary (PR #20) | S | deepseek-v4-pro | yes | yes | no | 0/0/1 (Claude Sonnet) | 0 | $0.11 (TW 20 turns, dev 22) | $0.07 | 3 | Text formatting; one low edge case outside the spec |
 | #3 kid profiles (PR #21) | M (migration, RLS) | deepseek-v4-pro | yes | yes | no | 0/0/2 (Claude Sonnet) | 0 | $0.25 (TW 21 turns, dev 32) | $0.09 | 8 | First migration: correct family RLS, hardened security-definer trigger; low: kid-limit race under concurrency (follow-up) |
+| #4 chores table (PR #22) | M (migration, RLS) | deepseek-v4-pro | yes | yes | no | 0/0/1 (Claude Sonnet) | 0 | $0.20 (TW 21 turns, dev 31) | $0.08 | 6 | Composite FK keeps chores and kids in one family, a good design choice |
 
 ## Running conclusion
 
