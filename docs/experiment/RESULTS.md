@@ -31,10 +31,10 @@ Filled in after each build. Cost columns are `cost_usd` from the `factory-metric
 | | Metrics (peak prices) | Real (console) |
 |---|---|---|
 | After #1–#5 and #7–#8 (7 items, plus 1 DeepSeek review) | $1.32 | **$0.69** (227 requests, 5.66M tokens on v4-pro, balance $19.30; read by the PathFinder session) |
-| #6 and #24 | $0.50 | ≈ $0.25 (estimate: off-peak is half of peak) |
-| **All 9 items** | **$1.82** | **≈ $0.94** |
+| #6 and #24 | $0.50 | $0.21 (console difference) |
+| **All 9 items** | **$1.82** | **$0.90** (console after #24: 305 requests, 8.35M tokens, balance $19.09) |
 
-Why the gap: `token-cost.mjs` uses peak prices, and DeepSeek's peak is only 01:00–04:00 and 06:00–10:00 UTC on weekdays. All builds ran at about 13:30–14:50 UTC, which is off-peak. The PathFinder session will make the script time-aware.
+Why the gap: `token-cost.mjs` uses peak prices, and DeepSeek's peak is only 01:00–04:00 and 06:00–10:00 UTC on weekdays. All builds ran at about 13:30–14:50 UTC, which is off-peak. Since D19 the script prices by time of day, so new metrics match the bill.
 
 Claude Sonnet reviews (8, on the Claude Console): about $0.64 in total, $0.06–0.11 each.
 
