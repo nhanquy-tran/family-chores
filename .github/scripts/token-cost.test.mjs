@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { costFromResult, priceFor } from "./token-cost.mjs";
+import { costFromResult, isPeak, priceFor } from "./token-cost.mjs";
 
 describe("priceFor", () => {
   it("knows DeepSeek models, ignoring a context suffix", () => {
@@ -46,5 +46,30 @@ describe("costFromResult", () => {
       },
     };
     expect(costFromResult(result, "deepseek-flash").usd).toBeCloseTo(0.3 + 0.01, 6);
+  });
+});
+
+describe("peak and off-peak pricing", () => {
+  const run = { modelUsage: { "deepseek-v4-pro": { inputTokens: 1_000_000, outputTokens: 1_000_000 } } };
+
+  it("treats 01-04 and 06-10 UTC on weekdays as peak", () => {
+    expect(isPeak("2026-11-27T02:30:00Z")).toBe(true); // Friday
+    expect(isPeak("2026-11-27T09:59:00Z")).toBe(true);
+    expect(isPeak("2026-11-27T04:00:00Z")).toBe(false);
+    expect(isPeak("2026-11-27T14:00:00Z")).toBe(false);
+  });
+
+  it("treats weekends as off-peak and an unreadable time as peak", () => {
+    expect(isPeak("2026-11-28T02:30:00Z")).toBe(false); // Saturday
+    expect(isPeak("not a date")).toBe(true);
+  });
+
+  it("halves the price off-peak and labels the source", () => {
+    expect(costFromResult(run, "deepseek-v4-pro", "2026-11-27T14:00:00Z")).toMatchObject({ usd: (1.32 + 3.96) / 2, source: "tokens-offpeak" });
+    expect(costFromResult(run, "deepseek-v4-pro", "2026-11-27T07:00:00Z")).toMatchObject({ usd: 1.32 + 3.96, source: "tokens" });
+  });
+
+  it("keeps peak prices when no time is given", () => {
+    expect(costFromResult(run, "deepseek-v4-pro").usd).toBeCloseTo(1.32 + 3.96, 6);
   });
 });

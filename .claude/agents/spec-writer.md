@@ -22,6 +22,8 @@ Checklist (from `docs/platform-notes.md` and past gate findings):
 - A new code, token or secret revokes the ones it supersedes.
 - Destructive actions require a confirmation step that names what will be deleted.
 - Never re-create schema objects that exist; do not hard-code migration timestamps.
+- Deleting a row: say what happens to everything derived from it (history, earned points, balances, logs) and add a scenario for it; a cascade must never silently erase value someone earned. (FC #5)
+- A limit or uniqueness rule (at most N per family, one per pair) is enforced in the database (constraint, unique index or a lock), with a scenario for two concurrent inserts; a count-then-insert check in code is not enough. (FC #3)
 
 Do not edit anything outside `openspec/changes/` and `docs/decisions/` (a new ADR only if needed). Do not commit; the workflow commits.
 

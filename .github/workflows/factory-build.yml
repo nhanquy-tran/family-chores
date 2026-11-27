@@ -87,6 +87,22 @@ jobs:
           fi
           echo "Provider: $PROVIDER" >> "$GITHUB_STEP_SUMMARY"
 
+      # Real spend control: DeepSeek's balance must stay at or above FACTORY_MIN_BALANCE_USD (default 5).
+      - name: "Gate: DeepSeek budget"
+        if: env.PROVIDER == 'deepseek'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          FLOOR: ${{ vars.FACTORY_MIN_BALANCE_USD || '5' }}
+        run: |
+          if OUT=$(node .github/scripts/budget-check.mjs "$FLOOR"); then
+            echo "Budget: $OUT" >> "$GITHUB_STEP_SUMMARY"
+          else
+            REASON=$(echo "$OUT" | jq -r '.reason // "unknown"' 2>/dev/null || echo "unknown")
+            gh issue comment "$ISSUE" --body "Factory: build not started, DeepSeek budget gate: ${REASON}. Raise \`FACTORY_MIN_BALANCE_USD\` or top up, then remove \`on-hold\` and label \`build-now\`."
+            gh issue edit "$ISSUE" --remove-label build-now --add-label on-hold
+            exit 1
+          fi
+
       - name: Find the approved change
         id: change
         run: |
