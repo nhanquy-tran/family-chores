@@ -1,3 +1,5 @@
+export * from "./chore-input";
+
 export const APP_NAME = "Family Chores";
 
 export function formatPoints(points: number): string {
