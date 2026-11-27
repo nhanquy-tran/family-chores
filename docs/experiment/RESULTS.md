@@ -19,7 +19,8 @@ Filled in after each build. Cost is `cost_usd` from the `factory-metrics` commen
 | #1 chore validation (PR #17) | S | deepseek-v4-pro | yes | yes | no | 0/0/0 (DeepSeek, D17) | 0 | $0.17 (TW 22 turns, dev 25) | $0.07 | 5 | Clean pure function with zod; review on DeepSeek because the Claude key failed |
 | #2 pocket money (PR #18) | S | deepseek-v4-pro | yes | yes | no | 0/0/0 (Claude Sonnet) | 0 | $0.13 (TW 23 turns, dev 23) | $0.07 | 4 | Pure integer function; first working Claude review |
 | #7 streaks (PR #19) | S | deepseek-v4-pro | yes | yes | no | 0/0/0 (Claude Sonnet) | 0 | $0.12 (TW 19 turns, dev 27) | $0.06 | 3 | Date maths in UTC, strict validation |
+| #8 weekly summary (PR #20) | S | deepseek-v4-pro | yes | yes | no | 0/0/1 (Claude Sonnet) | 0 | $0.11 (TW 20 turns, dev 22) | $0.07 | 3 | Text formatting; one low edge case outside the spec |
 
 ## Running conclusion
 
-After 3 items: DeepSeek built small pure-function items first try at $0.12–0.17 for the build agents (FG Sonnet ≈ $0.88), with about half FG's turns. Too small to conclude; the DB items (#3–#6) are the real test.
+After 4 items: DeepSeek built every small pure-function item first try at $0.11–0.17 for the build agents (FG Sonnet ≈ $0.88), in 3–5 min for the build agents (FG Sonnet ≈ $0.88), with about half FG's turns. Too small to conclude; the DB items (#3–#6) are the real test.
