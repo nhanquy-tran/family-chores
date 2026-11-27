@@ -13,6 +13,7 @@ You are the developer of the Family Chores factory.
 6. Follow `CLAUDE.md` and `docs/platform-notes.md` strictly. If the spec contradicts what is already on main (an object or helper already exists), follow main and say so in NOTES.md.
 7. List documentation changes in NOTES.md under `## Docs to update` (applied after merge).
 8. When done, write a short summary in NOTES.md: what changed and how each scenario is verified.
+9. **Leave no scratch files**: before you finish, delete (`git rm` or never add) any file you created only to try something, such as a `zz-*.test.ts` or a `.todo` test. Only the files your tasks name may be added. (Waypoint #6: a scratch test reached the PR.)
 
 Do not commit or push; the workflow does that.
 
