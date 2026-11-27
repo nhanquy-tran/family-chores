@@ -15,3 +15,7 @@ Times in UTC+7 (Vietnam).
 - Specs for #5 (PR #15) and #6 (#16) merged too: all 8 backlog issues are `ready`.
 - Waiting for `DEEPSEEK_API_KEY` (SETUP.md); a background watcher on the desktop starts the build as soon as it appears. Build order: #1 (smoke test) → #2 → #7 → #8 → #3 → #4 → #5 → #6.
 - Watcher stopped after 3 hours: `DEEPSEEK_API_KEY` was never added, so no DeepSeek build has run yet. Next step: owner adds the secret (SETUP.md), then build #1 is dispatched.
+- Owner added `DEEPSEEK_API_KEY` and `CLAUDE_API_KEY`. Build #1 on deepseek-v4-pro: every gate green first pass, no debugger, 5 min, $0.17 for the build agents.
+- Review did not run at first: claude-code-action rejects runs dispatched by `github-actions` (fixed with `allowed_bots`). Then the Claude reviewer failed at once with 0 tokens (bad key or no credit); added `FACTORY_REVIEW_PROVIDER` and set it to `deepseek` (D17). The DeepSeek review found nothing (0/0/0), $0.07. The verdict script failed closed (status `error`) while there was no review, as intended.
+- Gate (Claude): merged PR #17. DeepSeek spend so far ≈ $0.24.
+- Progress page: FG dashboard with `?repo=nhanquy-tran/family-chores` (D18).
