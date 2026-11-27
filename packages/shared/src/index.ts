@@ -1,5 +1,6 @@
 export * from "./chore-input";
 export * from "./pocket-money";
+export * from "./streaks";
 
 export const APP_NAME = "Family Chores";
 
