@@ -23,6 +23,7 @@ Filled in after each build. Cost is `cost_usd` from the `factory-metrics` commen
 | #3 kid profiles (PR #21) | M (migration, RLS) | deepseek-v4-pro | yes | yes | no | 0/0/2 (Claude Sonnet) | 0 | $0.25 (TW 21 turns, dev 32) | $0.09 | 8 | First migration: correct family RLS, hardened security-definer trigger; low: kid-limit race under concurrency (follow-up) |
 | #4 chores table (PR #22) | M (migration, RLS) | deepseek-v4-pro | yes | yes | no | 0/0/1 (Claude Sonnet) | 0 | $0.20 (TW 21 turns, dev 31) | $0.08 | 6 | Composite FK keeps chores and kids in one family, a good design choice |
 | #5 completions and approval (PR #23) | L (migration, 2 triggers, RLS) | deepseek-v4-pro | yes | yes | no | 0/0/1 (Claude Sonnet) | 0 | $0.27 (TW 23 turns, dev 33) | $0.11 | 9 | State machine in triggers, server-only insert; low: cascade deletes earned points, which was a spec gap (follow-up issue) |
+| #6 kid balance (PR #26) | M (SQL function) | deepseek-v4-pro | yes | yes | no | 0/0/0 (Claude Sonnet) | 0 | $0.31 (TW 37 turns, dev 52) | $0.07 | 9 | Security-invoker function so RLS applies; most turns so far |
 
 ## Running conclusion
 
