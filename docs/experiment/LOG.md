@@ -24,3 +24,4 @@ Times in UTC+7 (Vietnam).
 - Build #2 (pocket money, PR #18) on deepseek-v4-pro: every gate green first pass, no debugger, 4 min, $0.13 for the build agents (test writer $0.078, developer $0.055).
 - The Claude review of PR #18 failed again at once with 0 tokens; the `CLAUDE_API_KEY` secret still shows its first upload time (13:28), so the repo likely still has the old key. The review status is `error` (fails closed), so PR #18 is held unmerged until the owner either re-uploads the key or chooses the DeepSeek reviewer.
 - Owner re-uploaded `CLAUDE_API_KEY`; the Claude Sonnet review of PR #18 worked (0/0/0, $0.07, 5 turns). Gate (Claude): merged PR #18. DeepSeek spend ≈ $0.37. Next: #7 (streaks).
+- Build #7 (streaks, PR #19): gates green first pass, no debugger, 3 min, $0.12 build agents; Claude review 0/0/0 ($0.06). Gate (Claude): merged. DeepSeek spend ≈ $0.49. Next: #8.
