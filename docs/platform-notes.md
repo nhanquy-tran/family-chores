@@ -17,6 +17,7 @@ Facts about the platforms we build on that caused real defects in Family Guardia
 - Every external call (database, API) has a failure path; security controls fail closed. (FG #9)
 - Deleting a parent row says what happens to derived records (earned points, history); cascades must not erase earned value. (FC #5)
 - Limits and uniqueness are enforced in the database, not by count-then-insert in code; concurrent inserts must not exceed them. (FC #3)
+- RLS that compares a row to the caller's own column (campus, family) is only as strong as who can edit that column: guard it. (Waypoint #36)
 
 ## GitHub
 
