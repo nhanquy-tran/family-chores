@@ -1,0 +1,28 @@
+schema: spec-driven
+
+context: |
+  Family Chores: parents create chores, kids mark them done, parents approve, approved chores earn points, points become weekly pocket money.
+  Next.js dashboard + Supabase (RLS per family). Read CLAUDE.md and docs/decisions/README.md before writing any artifact.
+  Kids have no accounts (decision 0002). Points and money are integers (decision 0003).
+  Small scale: a few families. Prefer the simplest design that works.
+
+rules:
+  proposal:
+    - Keep proposals under 400 words
+    - Always state what is out of scope
+    - Link the GitHub issue number the change implements
+  specs:
+    - Every requirement has at least one scenario written as GIVEN/WHEN/THEN that a test can verify
+  tasks:
+    - Tasks are small enough for one agent run (max about 1 hour each)
+    - The first task of every change writes or updates the tests for the scenarios
+    - The last task runs npm run check and fixes all failures
+
+operations:
+  apply:
+    guidance:
+      - Work test-first; do not weaken or delete tests written by the test-writer agent
+      - Keep the PR focused on the change; no drive-by refactors
+  archive:
+    guidance:
+      - Summarize the archive outcome in one paragraph

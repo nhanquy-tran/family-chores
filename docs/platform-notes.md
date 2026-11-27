@@ -1,0 +1,34 @@
+# Platform notes
+
+Facts about the platforms we build on that caused real defects in Family Guardian (FG #n) or here. Every agent reads this before writing a spec, test or code. Add a line whenever a platform behaviour surprises a gate.
+
+## Supabase / Postgres
+
+- **PostgREST returns at most 1000 rows per request** by default. Never read a growing table and aggregate in TypeScript; aggregate in SQL (functions with `security invoker` so RLS applies). (FG #12)
+- **Migrations must be newer than the last applied one**; name new files with the current UTC time (`date -u +%Y%m%d%H%M%S`), later than every existing file. Never edit an applied migration. (FG #13)
+- **Read `supabase/migrations/` on main before designing schema changes**: never create a column, function, trigger or grant that already exists; reference it. (FG #13, #14)
+- `security definer` functions: `set search_path = ''` and `revoke execute ... from public, anon, authenticated`. (FG #7, #10)
+- `pg_cron` / `pg_net` / Vault are not available in the PGlite test harness: guard their use in migrations.
+
+## Product behaviour
+
+- A new secret, code or token revokes the ones it supersedes. (FG #9)
+- Destructive actions need a confirmation step that names what will be deleted. (FG #9)
+- Every external call (database, API) has a failure path; security controls fail closed. (FG #9)
+
+## GitHub
+
+- Pushes and PRs made with `GITHUB_TOKEN` do not trigger other workflows; the build dispatches CI and the review itself.
+- Agent steps get no repository token in their shell (`GH_TOKEN: ""`): pushes, PRs and labels are done by workflow steps.
+
+## Factory agent permissions
+
+- Agents can only delete files with `git rm`. Edit and Write tools cannot delete.
+- Agents prefix commands with `cd <dir> &&`; allowlists include `Bash(cd:*)` and agent files say to run from the repository root.
+- Agent steps use step `timeout-minutes` with `continue-on-error`; the gates decide, not the agent's exit status.
+
+## OpenSpec
+
+- `openspec/specs/` is current behaviour. A change that alters existing behaviour uses MODIFIED (full requirement text) or REMOVED; ADDED for an existing requirement name fails archive.
+- `openspec validate --specs --strict` needs a real `## Purpose` in every spec; a delta that creates a capability starts with `## Purpose`.
+- Requirement text over 500 characters fails `--strict` on the main specs after archive.
