@@ -26,3 +26,4 @@ Times in UTC+7 (Vietnam).
 - Owner re-uploaded `CLAUDE_API_KEY`; the Claude Sonnet review of PR #18 worked (0/0/0, $0.07, 5 turns). Gate (Claude): merged PR #18. DeepSeek spend ≈ $0.37. Next: #7 (streaks).
 - Build #7 (streaks, PR #19): gates green first pass, no debugger, 3 min, $0.12 build agents; Claude review 0/0/0 ($0.06). Gate (Claude): merged. DeepSeek spend ≈ $0.49. Next: #8.
 - Build #8 (weekly summary, PR #20): gates green first pass, no debugger, 3 min, $0.11; Claude review 0/0/1 (low, outside spec). Gate (Claude): merged. All 4 pure-function items done. DeepSeek spend ≈ $0.60. Next: #3 (kid profiles, first migration).
+- Build #3 (kid profiles, first migration, PR #21): gates green first pass, no debugger, 8 min, $0.25; Claude review 0/0/2 (lows: design.md missing a default; kid-limit race under concurrency, left as follow-up). Gate (Claude): merged. DeepSeek spend ≈ $0.85. Next: #4 (chores table).

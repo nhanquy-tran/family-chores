@@ -20,7 +20,8 @@ Filled in after each build. Cost is `cost_usd` from the `factory-metrics` commen
 | #2 pocket money (PR #18) | S | deepseek-v4-pro | yes | yes | no | 0/0/0 (Claude Sonnet) | 0 | $0.13 (TW 23 turns, dev 23) | $0.07 | 4 | Pure integer function; first working Claude review |
 | #7 streaks (PR #19) | S | deepseek-v4-pro | yes | yes | no | 0/0/0 (Claude Sonnet) | 0 | $0.12 (TW 19 turns, dev 27) | $0.06 | 3 | Date maths in UTC, strict validation |
 | #8 weekly summary (PR #20) | S | deepseek-v4-pro | yes | yes | no | 0/0/1 (Claude Sonnet) | 0 | $0.11 (TW 20 turns, dev 22) | $0.07 | 3 | Text formatting; one low edge case outside the spec |
+| #3 kid profiles (PR #21) | M (migration, RLS) | deepseek-v4-pro | yes | yes | no | 0/0/2 (Claude Sonnet) | 0 | $0.25 (TW 21 turns, dev 32) | $0.09 | 8 | First migration: correct family RLS, hardened security-definer trigger; low: kid-limit race under concurrency (follow-up) |
 
 ## Running conclusion
 
-After 4 items: DeepSeek built every small pure-function item first try at $0.11–0.17 for the build agents (FG Sonnet ≈ $0.88), in 3–5 min for the build agents (FG Sonnet ≈ $0.88), with about half FG's turns. Too small to conclude; the DB items (#3–#6) are the real test.
+After 4 items: DeepSeek built every small pure-function item first try at $0.11–0.17 for the build agents (FG Sonnet ≈ $0.88), in 3–5 min. The first database item (#3, migration plus RLS) also passed first try at $0.25, with correct family scoping for the build agents (FG Sonnet ≈ $0.88), with about half FG's turns. Too small to conclude; the DB items (#3–#6) are the real test.
