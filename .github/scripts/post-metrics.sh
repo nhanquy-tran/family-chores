@@ -16,7 +16,7 @@ if [ -z "$FILE" ] || [ ! -f "$FILE" ]; then echo "No execution file for ${AGENT}
 RESULT=$(jq -cs '[.[] | (if type == "array" then .[] else . end) | select(type == "object" and .type == "result")] | last // empty' "$FILE")
 if [ -z "$RESULT" ]; then echo "No result message in ${FILE}"; exit 0; fi
 printf '%s' "$RESULT" > /tmp/result.json
-COST=$(node "$(dirname "$0")/token-cost.mjs" /tmp/result.json "$MODEL" 2>/dev/null || echo '{"usd":0,"source":"error","tokens":{}}')
+COST=$(node "$(dirname "$0")/token-cost.mjs" /tmp/result.json "$MODEL" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" 2>/dev/null || echo '{"usd":0,"source":"error","tokens":{}}')
 
 METRICS=$(jq -c \
   --arg agent "$AGENT" --arg number "$NUMBER" --arg workflow "$GITHUB_WORKFLOW" --arg model "$MODEL" --arg provider "$PROVIDER" \

@@ -15,6 +15,8 @@ Facts about the platforms we build on that caused real defects in Family Guardia
 - A new secret, code or token revokes the ones it supersedes. (FG #9)
 - Destructive actions need a confirmation step that names what will be deleted. (FG #9)
 - Every external call (database, API) has a failure path; security controls fail closed. (FG #9)
+- Deleting a parent row says what happens to derived records (earned points, history); cascades must not erase earned value. (FC #5)
+- Limits and uniqueness are enforced in the database, not by count-then-insert in code; concurrent inserts must not exceed them. (FC #3)
 
 ## GitHub
 
