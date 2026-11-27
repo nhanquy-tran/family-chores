@@ -21,3 +21,5 @@ Times in UTC+7 (Vietnam).
 - Progress page: FG dashboard with `?repo=nhanquy-tran/family-chores` (D18).
 - Owner fixed the Claude key; `FACTORY_REVIEW_PROVIDER` deleted, so the reviewer is Claude Sonnet again (D17 reversed). First Claude review will be on build #2's PR.
 - Found while re-testing: when the review step failed, the verdict step mirrored the previous verdict comment onto the PR. Fixed: the verdict is `error` unless the review step succeeded.
+- Build #2 (pocket money, PR #18) on deepseek-v4-pro: every gate green first pass, no debugger, 4 min, $0.13 for the build agents (test writer $0.078, developer $0.055).
+- The Claude review of PR #18 failed again at once with 0 tokens; the `CLAUDE_API_KEY` secret still shows its first upload time (13:28), so the repo likely still has the old key. The review status is `error` (fails closed), so PR #18 is held unmerged until the owner either re-uploads the key or chooses the DeepSeek reviewer.
