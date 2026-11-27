@@ -25,6 +25,7 @@ Checklist (from `docs/platform-notes.md` and past gate findings):
 - Deleting a row: say what happens to everything derived from it (history, earned points, balances, logs) and add a scenario for it; a cascade must never silently erase value someone earned. (FC #5)
 - A limit or uniqueness rule (at most N per family, one per pair) is enforced in the database (constraint, unique index or a lock), with a scenario for two concurrent inserts; a count-then-insert check in code is not enough. (FC #3)
 - A column an access rule depends on (campus, family, role, owner) must not be editable by the user it grants access to; say who sets it and add a scenario that the user cannot change it. (Waypoint #36)
+- Seeds and default rows change what other scenarios count: search `openspec/specs/` for scenarios that read the same table and MODIFY them in the same change. (Waypoint #29)
 
 Do not edit anything outside `openspec/changes/` and `docs/decisions/` (a new ADR only if needed). Do not commit; the workflow commits.
 
