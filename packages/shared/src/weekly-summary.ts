@@ -42,5 +42,13 @@ export function weeklySummary(input: {
 export function starOfTheWeek(
   kids: { name: string; points: number }[],
 ): string | null {
-  throw new Error("not implemented");
+  const candidates = kids.filter((kid) => kid.points > 0);
+  if (candidates.length === 0) return null;
+
+  const winner = [...candidates].sort((a, b) => {
+    if (b.points !== a.points) return b.points - a.points;
+    return a.name.localeCompare(b.name);
+  })[0];
+
+  return winner.name;
 }
