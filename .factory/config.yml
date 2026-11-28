@@ -15,7 +15,8 @@ risk:
   sensitive: [family-accounts, kid-profiles, kid-balance, pocket-money, data-retention, database-schema]
 models:
   build: { provider: deepseek, model: deepseek-v4-pro, min_balance_usd: 5 }
-  review: { provider: anthropic, model: claude-sonnet-5-5 }
+  # DeepSeek while the Claude API key is low (28 Nov 2026); switch back to anthropic for cross-family review.
+  review: { provider: deepseek, model: claude-sonnet-5-5 }
 # D15: builds run only when dispatched; no scheduler or sync callers in this repo.
 scheduler: { enabled: false }
 dashboard: { colour: "#b0602c" }
