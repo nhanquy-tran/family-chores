@@ -12,6 +12,7 @@ Chores and pocket money for families: parents create chores, kids mark them done
 | Decisions | `docs/decisions/README.md` |
 | Area rules | `apps/web/CLAUDE.md`, `supabase/CLAUDE.md` |
 | Experiment (goal, decisions, setup, results) | `docs/experiment/` |
+| The AI factory (workflows, gates, agent prompts) | [nhanquy-tran/ai-factory](https://github.com/nhanquy-tran/ai-factory) at the version in `.factory/config.yml`; app settings in `.factory/config.yml`, app rules per agent in `.factory/overlay/`. Run `npm run factory:core` to get the prompts locally in `.factory/core/`. |
 
 ## Commands
 

@@ -2,7 +2,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    include: ["packages/*/src/**/*.test.ts", "apps/*/src/**/*.test.ts", "apps/*/src/**/*.test.tsx", "supabase/tests/**/*.test.ts", ".github/scripts/**/*.test.mjs"],
+    include: ["packages/*/src/**/*.test.ts", "apps/*/src/**/*.test.ts", "apps/*/src/**/*.test.tsx", "supabase/tests/**/*.test.ts"],
     // Database tests load a migrated PGlite snapshot built once here (see supabase/tests/harness.ts).
     globalSetup: ["supabase/tests/global-setup.ts"],
     testTimeout: 30_000,
