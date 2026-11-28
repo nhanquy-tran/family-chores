@@ -38,3 +38,9 @@ export function weeklySummary(input: {
 
   return lines.join("\n");
 }
+
+export function starOfTheWeek(
+  kids: { name: string; points: number }[],
+): string | null {
+  throw new Error("not implemented");
+}

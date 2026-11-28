@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCents, weeklySummary } from "./weekly-summary";
+import { formatCents, starOfTheWeek, weeklySummary } from "./weekly-summary";
 
 describe("formatCents", () => {
   it("formatting cents", () => {
@@ -48,5 +48,45 @@ describe("weeklySummary", () => {
   it("a week without kids", () => {
     const summary = weeklySummary({ weekStart: "2026-11-23", kids: [] });
     expect(summary).toBe(["Week of 2026-11-23", "Total: 0.00"].join("\n"));
+  });
+});
+
+describe("starOfTheWeek", () => {
+  it("one kid has the most points", () => {
+    // Mia has 12, the largest of {5, 12, 3}
+    expect(
+      starOfTheWeek([
+        { name: "Ben", points: 5 },
+        { name: "Mia", points: 12 },
+        { name: "Leo", points: 3 },
+      ]),
+    ).toBe("Mia");
+  });
+
+  it("a tie is broken by name", () => {
+    const kids = [
+      { name: "Mia", points: 20 },
+      { name: "Ava", points: 20 },
+    ];
+
+    // Tie at 20 points; "Ava" < "Mia" by localeCompare, so Ava wins
+    expect(starOfTheWeek(kids)).toBe("Ava");
+    // No in-place sort: the input list is still Mia then Ava
+    expect(kids).toEqual([
+      { name: "Mia", points: 20 },
+      { name: "Ava", points: 20 },
+    ]);
+  });
+
+  it("nobody earned points", () => {
+    // Empty list -> null
+    expect(starOfTheWeek([])).toBeNull();
+    // No kid has more than 0 points -> null
+    expect(
+      starOfTheWeek([
+        { name: "Ben", points: 0 },
+        { name: "Mia", points: 0 },
+      ]),
+    ).toBeNull();
   });
 });
