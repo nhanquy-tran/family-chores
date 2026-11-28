@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "./globals.css";
 import { APP_NAME } from "@fc/shared";
 
 export const metadata: Metadata = {
